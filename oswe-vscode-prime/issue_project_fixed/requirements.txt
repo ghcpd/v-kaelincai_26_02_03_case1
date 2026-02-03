@@ -1,0 +1,9 @@
+# Secure Pillow version that includes fixes for CVE-2021-34552
+Pillow>=8.3.2
+
+# packaging is used for robust version comparison
+packaging>=21.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.0.0

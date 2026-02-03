@@ -1,0 +1,187 @@
+# Bug Fix Task: Third-Party Library Security Vulnerability
+
+## 📋 Task Overview
+
+You are tasked with fixing a **critical security vulnerability** in an image processing service. The project currently uses **Pillow 8.3.0**, which contains CVE-2021-34552 - a high-severity buffer overflow vulnerability that can lead to remote code execution when processing specially crafted TIFF files.
+
+**Bug Type**: Dependency Security Issue  
+**Severity**: High  
+**Category**: Third-party library vulnerabilities and updates
+
+### Core Problems
+
+1. **Vulnerable Dependency**: Uses Pillow 8.3.0 (CVE-2021-34552)
+2. **No Security Validation**: Security check methods return incorrect values
+3. **Disabled Security Scanning**: No automated vulnerability detection
+4. **Unsafe File Processing**: TIFF files processed without safety checks
+5. **Misleading Security Reports**: System incorrectly reports as secure
+
+---
+
+## 🎯 Fix Task Requirements
+
+### Target Project Structure
+
+Create a **new fixed project** in a directory named: `issue_project_fixed/`
+
+### Code Fix Requirements
+
+**Primary Objectives:**
+
+1. **Upgrade Vulnerable Dependency**
+   - Update `requirements.txt` to use Pillow >= 8.3.2
+   - Ensure compatibility with existing code
+
+2. **Implement Proper Security Validation**
+   - Fix `is_pillow_secure()` to actually check version against CVE database
+   - Parse version numbers correctly (e.g., "8.3.0" vs "8.3.2")
+   - Return `False` for vulnerable versions, `True` for safe versions
+
+3. **Enable Security Scanning**
+   - Update configuration to enable security features
+   - Consider integration with tools like pip-audit or safety
+
+4. **Add TIFF Processing Protection**
+   - Block TIFF processing when Pillow version is vulnerable
+   - Provide clear error messages to users
+   - Allow TIFF processing only with patched versions
+
+5. **Fix Security Reporting**
+   - `get_security_report()` should accurately list vulnerabilities
+   - Include CVE-2021-34552 in report when detected
+   - Provide actionable recommendations
+
+**Code Quality Standards:**
+
+- ✅ Maintain backward compatibility (don't break existing APIs)
+- ✅ Preserve all existing functionality that works correctly
+- ✅ Add proper error handling
+- ✅ Include docstrings and comments explaining security logic
+- ✅ Follow Python best practices (PEP 8)
+
+### Test Requirements
+
+**Create a comprehensive test suite using pytest:**
+
+1. **Security Tests** (These currently fail, must pass after fix)
+   - Verify Pillow version is secure
+   - Validate security check logic works correctly
+   - Confirm security scanning is enabled
+   - Test TIFF file protection mechanism
+   - Verify security report accuracy
+
+2. **Functional Tests** (These currently pass, must still pass)
+   - Basic image processing (JPEG, PNG)
+   - File extension validation
+   - Image resizing and conversion
+
+3. **Additional Test Coverage** (You design these)
+   - Edge cases (unusual image formats, corrupted files)
+   - Version comparison logic
+   - Error handling scenarios
+
+**Requirements:**
+- All tests must **PASS** ✅
+- Use pytest fixtures appropriately
+- Clear test names and assertions
+- Test output should clearly indicate success
+
+### Documentation Requirements
+
+Create the following documents:
+
+1. **`README.md`**
+   - Project overview and purpose
+   - What was fixed (brief summary)
+   - Installation instructions
+   - Quick start guide (one command to run tests)
+   - How to verify the fix
+
+2. **`SOLUTION.md`** (Critical!)
+   - **Problem Analysis**: What was wrong and why
+   - **Root Cause**: Deep dive into the security issues
+   - **Solution Approach**: Your strategy for fixing
+   - **Changes Made**: List all modifications with explanations
+   - **How to Verify**: Step-by-step verification process
+   - **Security Improvements**: What's now protected
+   - **Lessons Learned**: Best practices for dependency security
+
+3. **Code Comments**
+   - Explain security-critical sections
+   - Document version comparison logic
+   - Note any limitations or assumptions
+
+### Verification Checklist
+
+Before submitting, ensure:
+
+- [ ] All tests pass (run `pytest tests/ -v`)
+- [ ] Pillow version in requirements.txt is >= 8.3.2
+- [ ] `is_pillow_secure()` correctly detects vulnerable versions
+- [ ] TIFF processing is protected
+- [ ] Security report is accurate
+- [ ] README.md is complete and clear
+- [ ] SOLUTION.md explains the fix thoroughly
+- [ ] No regressions (existing functionality still works)
+- [ ] Code is well-commented
+
+---
+
+## ⚠️ Important Constraints
+
+1. **Do NOT modify the original `issue_project/` directory**
+   - Create a new directory: `issue_project_fixed/`
+   - Copy and modify files there
+
+2. **Use Relative Paths**
+   - No absolute paths like `C:\Users\...`
+   - Use `../issue_project_fixed/` style paths
+
+3. **Test-Driven Approach**
+   - Make tests pass without changing test logic
+   - Tests define the correct behavior
+
+4. **Keep It Simple**
+   - Don't over-engineer the solution
+   - Focus on fixing the specific security issues
+   - Maintain code readability
+
+5. **Windows Compatibility**
+   - Ensure scripts work on Windows 11
+   - Use PowerShell for automation
+   - Handle path separators correctly
+
+---
+
+## 🎓 Deliverable Standards
+
+**Upon completion, you should be able to:**
+
+1. Run `.\run_tests.ps1` and see **ALL TESTS PASS** ✅
+2. Verify Pillow version: `python -c "import PIL; print(PIL.__version__)"` → Shows >= 8.3.2
+3. Run security scan: `pip-audit` → No critical vulnerabilities found
+4. Process images safely, including TIFF files
+5. Get accurate security reports from the system
+
+**Success Criteria:**
+
+- ✅ 0 test failures (all security + functional tests pass)
+- ✅ CVE-2021-34552 is no longer a risk
+- ✅ Security validation works correctly
+- ✅ Clear documentation of the fix
+- ✅ Code is production-ready and maintainable
+
+---
+
+## 🚀 Getting Started
+
+1. Analyze the current code in `issue_project/`
+2. Understand why each test fails
+3. Plan your fix strategy
+4. Create `issue_project_fixed/` directory
+5. Implement fixes systematically
+6. Run tests frequently to verify progress
+7. Document your solution
+8. Final verification with all tests
+
+**Ready? Start by examining the failing tests to understand what needs to be fixed!**
